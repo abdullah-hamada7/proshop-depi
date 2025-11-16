@@ -276,16 +276,22 @@ enhanced_dependency_scan:
 
 update_k8s_manifests:
   stage: k8s-deploy
+  image: alpine:3.19
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  before_script:
+    - apk add --no-cache git sed
+    - git config --global user.email "gitlab-ci@example.com"
+    - git config --global user.name "GitLab CI"
   script:
     - git fetch origin $CI_COMMIT_BRANCH
     - git checkout $CI_COMMIT_BRANCH
-
     - sed -i "s|\${IMAGE}|${IMAGE}|g" k8s/deployments/deploy.yml
-
     - git add k8s/deployments/deploy.yml
-    - git commit -m "Auto-update image to version $CI_PIPELINE_ID" || echo "No changes to commit" #Very imp || as if no changes will write no changes
-
-    - git push "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_PROJECT_URL#https://}" HEAD:$CI_COMMIT_BRANCH
+    - git diff --cached --quiet && exit 0          # nothing changed → stop
+    - git commit -m "Auto-update image to ${IMAGE}"
+    - git push origin HEAD:$CI_COMMIT_BRANCH
+  allow_failure: true
 
 # notify_slack:
 #   stage: notify
