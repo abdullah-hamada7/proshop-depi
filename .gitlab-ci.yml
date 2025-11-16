@@ -114,7 +114,7 @@ building_job:
   script:
     - echo "Building Docker image"
     - docker build -t $IMAGE_NAME:$IMAGE_TAG -f backend/Dockerfile .
-    - echo "$NEXUS_PASS" | docker login -u "$NEXUS_USER" --password-stdin $NEXUS_REGISTRY
+    - echo "$NEXUS_PASS" | docker login -u "$NEXUS_USER" --password-stdin http://$NEXUS_REGISTRY
     - docker tag $IMAGE_NAME:$IMAGE_TAG $NEXUS_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - docker push $NEXUS_REGISTRY/$IMAGE_NAME:$IMAGE_TAG
     - mkdir -p image
