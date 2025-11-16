@@ -4,6 +4,8 @@
 
 ProShop is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerce application with a comprehensive DevOps pipeline, cloud-native infrastructure, and enterprise-grade monitoring stack. The project demonstrates modern software development practices, combining application development with enterprise-level DevOps methodologies, containerization, orchestration, cloud deployment strategies, and observability using **Prometheus** and **Grafana**.
 
+![alt text](<Pro shop.drawio (1).drawio.svg>)
+
 ---
 
 ## Application Stack
@@ -113,3 +115,4 @@ ProShop is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerc
   * Multi-datasource dashboards (Kubernetes, Node exporter, MongoDB)
   * Custom dashboards for application metrics
   * Alerting and GitOps-managed provisioning
+
