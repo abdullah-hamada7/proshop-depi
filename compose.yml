@@ -1,0 +1,36 @@
+services:
+  mongo:
+    image: mongo:6.0
+    restart: unless-stopped
+    volumes:
+      - mongodata:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - '27017:27017'
+
+  web:
+    image: pro-shop-web
+    build:
+      context: .
+      
+      dockerfile: backend/Dockerfile
+    depends_on:
+      - mongo
+    env_file:
+      - .env.docker
+    environment:
+      - NODE_ENV=production
+    ports:
+      - '5000:5000'
+    restart: unless-stopped
+
+  nexus:
+    image: sonatype/nexus3
+    ports:
+    - "8081:8081"
+    - "8082:8082"
+    volumes:
+    - ./host-nexus-data:/nexus-data
+
+volumes:
+  mongodata:
