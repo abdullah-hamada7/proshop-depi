@@ -116,3 +116,92 @@ ProShop is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerc
   * Custom dashboards for application metrics
   * Alerting and GitOps-managed provisioning
 
+
+---
+
+## Running ProShop
+
+This project supports multiple deployment paths. Use the method that matches your environment.
+
+---
+
+## 1. Run with Docker Compose (Local Development)
+
+### Prerequisites
+
+* Docker installed
+* Docker Compose installed
+
+### Steps
+
+```bash
+# Start all services
+docker compose up -d --build
+
+# View logs
+docker compose logs -f
+
+# Stop and remove containers
+docker compose down
+```
+
+---
+
+## 2. Deploy Using the Shell Script
+
+### Prerequisites
+
+* Docker installed
+* Docker Compose installed
+* Execute permission for the script
+
+### Steps
+
+```bash
+chmod +x manage_proshop.sh
+```
+
+#### Deploy the full stack
+
+```bash
+./manage_proshop.sh deploy
+# or simply
+./manage_proshop.sh
+```
+
+#### Cleanup (remove containers, networks, volumes)
+
+```bash
+./manage_proshop.sh cleanup
+```
+
+---
+
+## 3. Deploy Using Ansible (Remote or Local Server)
+
+### Prerequisites
+
+* Ansible installed on your control machine
+* SSH access to the target server
+* The server must allow privilege escalation (`--ask-become-pass`)
+* Inventory configured in `ansible/hosts` (or your custom inventory)
+
+### Deploy the ProShop stack
+
+```bash
+ansible-playbook ansible/deploy.yml -e action=deploy --ask-become-pass
+```
+
+If no action is provided, the default deploy action runs:
+
+```bash
+ansible-playbook ansible/deploy.yml --ask-become-pass
+```
+
+### Cleanup the deployment
+
+```bash
+ansible-playbook ansible/deploy.yml -e action=cleanup --ask-become-pass
+```
+
+---
