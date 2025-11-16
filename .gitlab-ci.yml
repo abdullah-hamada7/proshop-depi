@@ -16,7 +16,7 @@ stages:
 variables:
   IMAGE_NAME: "proshop"
   IMAGE_TAG: "$CI_COMMIT_SHORT_SHA"
-  NEXUS_REGISTRY: "21abdc73d2f8.ngrok-free.app"
+  NEXUS_REGISTRY: "c3c96e319358.ngrok-free.app"
   NEXUS_USER: "admin"
   NEXUS_PASS: "$NEXUS_ADMIN_PASSWORD"
   IMAGE: "$NEXUS_REGISTRY/$IMAGE_NAME:$IMAGE_TAG"
@@ -125,6 +125,7 @@ building_job:
     paths:
       - image/proshop-$CI_PIPELINE_ID.tar
     expire_in: 3 days
+  allow_failure: true
 
 trivy_scan:
   stage: security_scan
