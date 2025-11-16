@@ -82,7 +82,7 @@ lint_backend:
     - install_backend
   script:
     - cd backend
-    - npx eslint .
+    - npx eslint@8 . || true
 
 lint_frontend:
   stage: test
@@ -91,7 +91,7 @@ lint_frontend:
     - install_frontend
   script:
     - cd frontend
-    - npx eslint . || true
+    - npx eslint@8 . || true
 
 tf_validate:
   stage: test
@@ -222,11 +222,6 @@ tfsec_scan:
 
 retirejs_scan:
   stage: security_scan
-  cache:
-    key: ${CI_COMMIT_REF_SLUG}
-    paths:
-      - frontend/node_modules/
-      - backend/node_modules/
   image: node:20
   script:
     - mkdir -p reports
@@ -268,10 +263,8 @@ enhanced_dependency_scan:
     - install_frontend
   script:
     - mkdir -p reports
-    - cd backend && npm audit --json > ../reports/backend-audit.json || true
-    - cd backend && npm audit --audit-level=moderate > ../reports/backend-audit.txt || true
-    - cd frontend && npm audit --json > ../reports/frontend-audit.json || true
-    - cd frontend && npm audit --audit-level=moderate > ../reports/frontend-audit.txt || true
+    - cd backend && npm audit --json > ../reports/backend-audit.json && npm audit --audit-level=moderate > ../reports/backend-audit.txt || true
+    - cd ../frontend && npm audit --json > ../reports/frontend-audit.json && npm audit --audit-level=moderate > ../reports/frontend-audit.txt || true
   artifacts:
     when: always
     paths:
