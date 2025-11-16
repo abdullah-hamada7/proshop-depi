@@ -116,92 +116,120 @@ ProShop is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerc
   * Custom dashboards for application metrics
   * Alerting and GitOps-managed provisioning
 
+--- 
+
+# Running ProShop
+
+The project supports multiple deployment approaches. Select the method that matches your environment and workflow.
 
 ---
 
-## Running ProShop
-
-This project supports multiple deployment paths. Use the method that matches your environment.
-
----
-
-## 1. Run with Docker Compose (Local Development)
-
-### Prerequisites
-
-* Docker installed
-* Docker Compose installed
+## 1. Docker Compose (Local Development)
 
 ### Steps
 
 ```bash
-# Start all services
 docker compose up -d --build
-
-# View logs
 docker compose logs -f
-
-# Stop and remove containers
 docker compose down
 ```
 
 ---
 
-## 2. Deploy Using the Shell Script
-
-### Prerequisites
-
-* Docker installed
-* Docker Compose installed
-* Execute permission for the script
+## 2. Shell Script Deployment
 
 ### Steps
 
 ```bash
 chmod +x manage_proshop.sh
-```
 
-#### Deploy the full stack
-
-```bash
+# Deploy
 ./manage_proshop.sh deploy
-# or simply
+# or
 ./manage_proshop.sh
-```
 
-#### Cleanup (remove containers, networks, volumes)
-
-```bash
+# Cleanup
 ./manage_proshop.sh cleanup
 ```
 
 ---
 
-## 3. Deploy Using Ansible (Remote or Local Server)
+## 3. Ansible Deployment
 
-### Prerequisites
-
-* Ansible installed on your control machine
-* SSH access to the target server
-* The server must allow privilege escalation (`--ask-become-pass`)
-* Inventory configured in `ansible/hosts` (or your custom inventory)
-
-### Deploy the ProShop stack
+### Deploy
 
 ```bash
 ansible-playbook ansible/deploy.yml -e action=deploy --ask-become-pass
 ```
 
-If no action is provided, the default deploy action runs:
-
-```bash
-ansible-playbook ansible/deploy.yml --ask-become-pass
-```
-
-### Cleanup the deployment
+### Cleanup
 
 ```bash
 ansible-playbook ansible/deploy.yml -e action=cleanup --ask-become-pass
 ```
 
 ---
+
+## 4. Helm Deployment
+
+Your Helm chart supports dry-runs, templating, packaging, and installation.
+
+### Preview what would be deployed (dry run)
+
+```bash
+helm install my-proshop . --dry-run --debug
+```
+
+### Render the full manifest without installing
+
+```bash
+helm template my-proshop .
+```
+
+### Install into your cluster
+
+```bash
+helm install my-proshop .
+```
+
+### Check release status
+
+```bash
+helm status my-proshop
+```
+
+### List all releases
+
+```bash
+helm list
+```
+
+### Package the chart
+
+```bash
+helm package .
+```
+
+---
+
+## 5. Kustomize Deployment
+
+### Steps
+
+#### Build and preview the final manifest
+
+```bash
+kubectl kustomize k8s/
+```
+
+#### Apply the entire stack
+
+```bash
+kubectl apply -k k8s/
+```
+
+#### Delete the stack
+
+```bash
+kubectl delete -k k8s/
+```
