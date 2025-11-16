@@ -233,3 +233,98 @@ kubectl apply -k k8s/
 ```bash
 kubectl delete -k k8s/
 ```
+Below is the **Terraform deployment section** added in the same structured, professional, and consistent format as the previous methods.
+It integrates cleanly with the README and documents how to provision AWS infrastructure for the ProShop platform using your Terraform layout.
+
+---
+
+## 6. Terraform Deployment (AWS Infrastructure)
+
+The `terraform/` directory provisions the full AWS infrastructure required for the ProShop production environment (EKS, VPC, IAM, Route53, ALB Controller, ACM certificates, ESO permissions, EBS storage classes, and more).
+
+---
+
+### Prerequisites
+
+* AWS CLI configured (`aws configure`)
+* Terraform installed
+* S3 bucket + DynamoDB table (if using remote backend in `backend.tf`)
+* IAM permissions to provision VPC, EKS, IAM roles, Route53, ACM, etc.
+
+---
+
+### Terraform Workflow
+
+#### Initialize providers, modules, and backend
+
+```bash
+terraform init
+```
+
+#### Validate the configuration
+
+```bash
+terraform validate
+```
+
+#### Preview changes
+
+```bash
+terraform plan -out tfplan
+```
+
+#### Apply and create the infrastructure
+
+```bash
+terraform apply tfplan
+```
+
+#### Destroy the environment
+
+```bash
+terraform destroy
+```
+
+---
+
+### Outputs
+
+After provisioning, retrieve important infrastructure details:
+
+```bash
+terraform output
+```
+
+Typical outputs include:
+
+* EKS cluster name
+* Cluster endpoint
+* Node group roles
+* VPC IDs and subnets
+* ARN of ACM certificate
+* Route53 hosted zone data
+
+---
+
+## Complete Deployment Flow (Cloud → Kubernetes → App)
+
+1. **Provision AWS infrastructure**
+
+   ```bash
+   terraform init
+   terraform plan -out tfplan
+   terraform apply tfplan
+   ```
+
+2. **Update kubectl config to use the new EKS cluster**
+
+   ```bash
+   aws eks update-kubeconfig --name <cluster_name> --region <region>
+   ```
+
+3. **Deploy application using one of the Kubernetes methods:**
+
+   * Helm (`helm install my-proshop .`)
+   * Kustomize (`kubectl apply -k k8s/`)
+
+4. **Monitor through Prometheus/Grafana**
