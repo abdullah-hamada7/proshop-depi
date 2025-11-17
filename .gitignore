@@ -33,3 +33,4 @@ http
 terraform/.terraform
 *.tgz
 host-nexus-data/
+.gitlab-ci-local/
