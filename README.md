@@ -4,6 +4,7 @@
 
 ProShop is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerce application with a comprehensive DevOps pipeline, cloud-native infrastructure, and enterprise-grade monitoring stack. The project demonstrates modern software development practices, combining application development with enterprise-level DevOps methodologies, containerization, orchestration, cloud deployment strategies, and observability using **Prometheus** and **Grafana**.
 
+![alt text](<snapshots/app.png>)
 ![alt text](<Pro shop.drawio (1).drawio.svg>)
 
 ---
@@ -86,6 +87,9 @@ ProShop is a full-stack **MERN** (MongoDB, Express.js, React, Node.js) e-commerc
   * Conditional execution (feature branch vs main)
   * Artifact management (Docker images & reports)
   * Automated Kubernetes manifest updates (GitOps style)
+
+
+  ![alt text](snapshots/argocd.png) ![alt text](snapshots/argocd2.png) ![alt text](snapshots/argocd3.png) ![alt text](snapshots/argocd4.png) ![alt text](snapshots/argocd5.png)
 
 ### 5. Security Scanning
 
@@ -328,3 +332,5 @@ Typical outputs include:
    * Kustomize (`kubectl apply -k k8s/`)
 
 4. **Monitor through Prometheus/Grafana**
+
+ ![alt text](snapshots/certificate.png) ![alt text](snapshots/certificate2.png) ![alt text](snapshots/certificate3.png) ![alt text](snapshots/k8s_cluster.png) ![alt text](snapshots/k8s_cluster2.png) ![alt text](snapshots/k8s_cluster3.png) ![alt text](snapshots/nodeExporter.png) ![alt text](snapshots/nodeExporter2.png) ![alt text](snapshots/nodeExporter3.png) ![alt text](snapshots/nodeExporter4.png)
